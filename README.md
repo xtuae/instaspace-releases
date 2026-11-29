@@ -46,4 +46,4 @@
 TikTok Favorites and Liked, the menu bar and quick capture are Mac-only; Watchlist and Gallery are on Mac and Android.
 
 ---
-InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Facebook, Meta, X, YouTube or TikTok. Download only content you're allowed to keep.
+Created by **Xtreme Technologies**. InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Facebook, Meta, X, YouTube or TikTok. Download only content you're allowed to keep.
