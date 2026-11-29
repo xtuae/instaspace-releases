@@ -1,6 +1,6 @@
 <p align="center"><img src="icon.png" width="112" alt="InstaSpace icon"></p>
 <h1 align="center">InstaSpace</h1>
-<p align="center">Save Instagram reels, posts, stories, saved posts and whole profiles, plus your X Bookmarks, YouTube videos and TikTok videos, on Mac, Windows, Android and iPhone (TrollStore).</p>
+<p align="center">Save Instagram reels, posts, stories, saved posts and whole profiles, plus your Threads saves, X Bookmarks, YouTube videos and TikTok videos, on Mac, Windows, Android and iPhone (TrollStore).</p>
 <p align="center"><a href="https://github.com/xtuae/instaspace-releases/releases/latest"><b>Download the latest version</b></a> · <a href="https://xtuae.github.io/instaspace-releases/">Website</a></p>
 
 ---
@@ -17,11 +17,12 @@
 | **Watchlist** | Accounts checked automatically for new posts and stories |
 | **Multiple accounts** | Switch between signed-in accounts in one click |
 
-### X, YouTube and TikTok
+### Threads, X, YouTube and TikTok
 | | |
 |---|---|
 | **X Bookmarks & links** | Latest 20 / 50 / 100 / 250 or all Bookmarks: photos at original size, videos at best quality. **Remove from Bookmarks after download**, or **Remove Downloaded** in one go |
 | **YouTube** (no login) | MP4 from 360p up to 4K, M4A or MP3, with whole playlists and channels or just the first N items |
+| **Threads** (sign in) | Photos and videos from the posts you saved, carousels in full. Mac |
 | **TikTok** (no login) | Videos from links, without the watermark when available. Favorites and Liked on the Mac. Not available where TikTok is blocked |
 
 ### Library and reliability
@@ -44,4 +45,4 @@
 TikTok Favorites and Liked, the menu bar and quick capture are Mac-only; Watchlist and Gallery are on Mac and Android.
 
 ---
-InstaSpace is an independent app and isn't affiliated with Instagram, Meta, X, YouTube or TikTok. Download only content you're allowed to keep.
+InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Meta, X, YouTube or TikTok. Download only content you're allowed to keep.
