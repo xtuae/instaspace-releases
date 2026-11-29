@@ -1,6 +1,6 @@
 <p align="center"><img src="icon.png" width="112" alt="InstaSpace icon"></p>
 <h1 align="center">InstaSpace</h1>
-<p align="center">Save Instagram reels, posts, stories, saved posts and whole profiles, plus your X Bookmarks, YouTube videos and TikTok videos, on Mac, Windows and Android. iPhone coming soon.</p>
+<p align="center">Save Instagram reels, posts, stories, saved posts and whole profiles, plus your X Bookmarks, YouTube videos and TikTok videos, on Mac, Windows, Android and iPhone (TrollStore).</p>
 <p align="center"><a href="https://github.com/xtuae/instaspace-releases/releases/latest"><b>Download the latest version</b></a> · <a href="https://xtuae.github.io/instaspace-releases/">Website</a></p>
 
 ---
@@ -36,10 +36,10 @@
 
 | Platform | Download | Install |
 |---|---|---|
-| **Mac** (macOS 14+) | [InstaSpace-1.3.4.dmg](https://github.com/xtuae/instaspace-releases/releases/download/v1.3.4/InstaSpace-1.3.4.dmg) | Drag to Applications. First launch: System Settings → Privacy & Security → Open Anyway. Updates via *Check for Updates…* |
-| **Windows** (10/11) | [InstaSpace-Setup-1.3.1.exe](https://github.com/xtuae/instaspace-windows/releases/download/v1.3.1/InstaSpace-Setup-1.3.1.exe) | Run the installer (SmartScreen: More info → Run anyway). Updates itself. |
-| **Android** (8+) | [InstaSpace-1.3.0.apk](https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.0/InstaSpace-1.3.0.apk) ([32-bit](https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.0/InstaSpace-1.3.0-32bit.apk)) | Open the APK and allow installing unknown apps. Updates itself from 1.3 on. |
-| **iPhone / iPad** | Coming soon | |
+| **Mac** (macOS 14+) | [InstaSpace-1.3.5.dmg](https://github.com/xtuae/instaspace-releases/releases/download/v1.3.5/InstaSpace-1.3.5.dmg) | Drag to Applications. First launch: System Settings → Privacy & Security → Open Anyway. Updates via *Check for Updates…* |
+| **Windows** (10/11) | [InstaSpace-Setup-1.3.5.exe](https://github.com/xtuae/instaspace-windows/releases/download/v1.3.5/InstaSpace-Setup-1.3.5.exe) | Run the installer (SmartScreen: More info → Run anyway). Updates itself. |
+| **Android** (8+) | [InstaSpace-1.3.4.apk](https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk) ([32-bit](https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4-32bit.apk)) | Open the APK and allow installing unknown apps. Updates itself. Or add the [F-Droid repository](https://xtuae.github.io/instaspace-releases/fdroid/repo?fingerprint=076AE4CC51B0863EB68A49CF369304C0EDCB1A48A5E1F12DD7E51E59A1995E9B) in F-Droid, Droid-ify or Neo Store. |
+| **iPhone / iPad** (iOS 15+) | [InstaSpace-1.3.4.tipa](https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4.tipa) | Install with [TrollStore](https://github.com/opa334/TrollStore). Or the [unsigned IPA](https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4-unsigned.ipa) for AltStore / Sideloadly. |
 
 TikTok Favorites and Liked, the menu bar and quick capture are Mac-only; Watchlist and Gallery are on Mac and Android.
 
