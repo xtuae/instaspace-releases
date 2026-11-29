@@ -32,6 +32,10 @@
   .btn.off { background:transparent; color:var(--muted); border:1px dashed var(--line); cursor:default; }
   .i { width:18px; height:18px; flex:none; }
   .meta { color:var(--muted); font-size:14px; margin-top:14px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  .stats div { display:flex; flex-direction:column; }
+  .stats b { font-size:22px; font-variant-numeric:tabular-nums; }
+  .stats span { color:var(--muted); font-size:13px; }
   section { padding:36px 0; border-top:1px solid var(--line); }
   h2 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
   .lead { color:var(--muted); margin:0 0 22px; }
@@ -75,6 +79,7 @@
     <a class="btn" href="#install-iphone"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="10" height="14" x="3" y="8" rx="2" /> <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4" /> <path d="M8 18h.01" /></svg>iPhone (TrollStore)</a>
   </div>
   <div class="meta">Version 1.3.5 · macOS 14+ · Windows 10/11 · Android 8+ · iOS 15+ with TrollStore · Free · <a href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.5/InstaSpace-Feature-Guide.pdf">Feature guide (PDF)</a></div>
+  <div class="stats" id="stats" hidden></div>
 </div>
 
 <section id="apps"><div class="wrap">
@@ -130,5 +135,29 @@
 </div></section>
 
 <footer><div class="wrap">InstaSpace is an independent app and isn't affiliated with Instagram, Meta, X, YouTube or TikTok. Site logos from Simple Icons (CC0); interface icons from Lucide (ISC).</div></footer>
+<script>
+// Download counts from GitHub releases (downloads.json, refreshed by Scripts/download_stats.py).
+fetch('downloads.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.platforms) return;
+  const p = d.platforms, n = (k) => p[k] || 0;
+  const rows = [
+    ['Downloads', d.total_app_downloads],
+    ['Mac', n('Mac')], ['Windows', n('Windows')], ['Android', n('Android') + n('Android (32-bit)')], ['iPhone', n('iPhone')],
+  ];
+  const el = document.getElementById('stats');
+  const fmt = new Intl.NumberFormat();
+  rows.forEach(([label, value]) => {
+    const div = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = fmt.format(value);
+    const s = document.createElement('span'); s.textContent = label;
+    div.append(b, s); el.append(div);
+  });
+  const when = document.createElement('div');
+  const s = document.createElement('span');
+  s.textContent = 'Updated ' + new Date(d.generated).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  when.style.justifyContent = 'flex-end'; when.append(s); el.append(when);
+  el.hidden = false;
+}).catch(() => {});
+</script>
 </body>
 </html>
