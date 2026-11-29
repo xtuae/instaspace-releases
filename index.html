@@ -98,7 +98,7 @@
   .platforms figure { margin:0; }
   .platforms figcaption { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:14px; margin-top:14px; }
   .phones { display:flex; gap:16px; justify-content:center; }
-  .phones img { width:calc(50% - 8px); max-width:200px; border-radius:22px; border:1px solid var(--line); box-shadow:var(--shadow); display:block; }
+  .phones img { width:calc(50% - 8px); max-width:200px; height:auto; aspect-ratio:9 / 20; object-fit:cover; border-radius:22px; border:1px solid var(--line); box-shadow:var(--shadow); display:block; }
   .phones img:last-child { transform:translateY(24px); }
   @media (max-width:820px) { .platforms { grid-template-columns:1fr; } .phones img:last-child { transform:none; } }
 
