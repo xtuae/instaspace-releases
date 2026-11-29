@@ -1,6 +1,6 @@
 <p align="center"><img src="icon.png" width="112" alt="InstaSpace icon"></p>
 <h1 align="center">InstaSpace</h1>
-<p align="center">Save Instagram reels, posts, stories, saved posts and whole profiles, plus your Threads saves, X Bookmarks, YouTube videos and TikTok videos, on Mac, Windows, Android and iPhone (TrollStore).</p>
+<p align="center">Save Instagram reels, posts, stories, saved posts and whole profiles, plus your Threads saves, Facebook videos, X Bookmarks, YouTube videos and TikTok videos, on Mac, Windows, Android and iPhone (TrollStore).</p>
 <p align="center"><a href="https://github.com/xtuae/instaspace-releases/releases/latest"><b>Download the latest version</b></a> · <a href="https://xtuae.github.io/instaspace-releases/">Website</a></p>
 
 ---
@@ -17,12 +17,13 @@
 | **Watchlist** | Accounts checked automatically for new posts and stories |
 | **Multiple accounts** | Switch between signed-in accounts in one click |
 
-### Threads, X, YouTube and TikTok
+### Threads, Facebook, X, YouTube and TikTok
 | | |
 |---|---|
 | **X Bookmarks & links** | Latest 20 / 50 / 100 / 250 or all Bookmarks: photos at original size, videos at best quality. **Remove from Bookmarks after download**, or **Remove Downloaded** in one go |
 | **YouTube** (no login) | MP4 from 360p up to 4K, M4A or MP3, with whole playlists and channels or just the first N items |
 | **Threads** (sign in) | Photos and videos from the posts you saved, carousels in full. Mac |
+| **Facebook** | Videos and reels from links (public ones without signing in), and your saved videos after signing in. Mac |
 | **TikTok** (no login) | Videos from links, without the watermark when available. Favorites and Liked on the Mac. Not available where TikTok is blocked |
 
 ### Library and reliability
@@ -37,7 +38,7 @@
 
 | Platform | Download | Install |
 |---|---|---|
-| **Mac** (macOS 14+) | [InstaSpace-1.3.5.dmg](https://github.com/xtuae/instaspace-releases/releases/download/v1.3.5/InstaSpace-1.3.5.dmg) | Drag to Applications. First launch: System Settings → Privacy & Security → Open Anyway. Updates via *Check for Updates…* |
+| **Mac** (macOS 14+) | [InstaSpace-1.3.6.dmg](https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-1.3.6.dmg) | Drag to Applications. First launch: System Settings → Privacy & Security → Open Anyway. Updates via *Check for Updates…* |
 | **Windows** (10/11) | [InstaSpace-Setup-1.3.5.exe](https://github.com/xtuae/instaspace-windows/releases/download/v1.3.5/InstaSpace-Setup-1.3.5.exe) | Run the installer (SmartScreen: More info → Run anyway). Updates itself. |
 | **Android** (8+) | [InstaSpace-1.3.4.apk](https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk) ([32-bit](https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4-32bit.apk)) | Open the APK and allow installing unknown apps. Updates itself. Or add the [F-Droid repository](https://xtuae.github.io/instaspace-releases/fdroid/repo?fingerprint=076AE4CC51B0863EB68A49CF369304C0EDCB1A48A5E1F12DD7E51E59A1995E9B) in F-Droid, Droid-ify or Neo Store. |
 | **iPhone / iPad** (iOS 15+) | [InstaSpace-1.3.4.tipa](https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4.tipa) | Install with [TrollStore](https://github.com/opa334/TrollStore). Or the [unsigned IPA](https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4-unsigned.ipa) for AltStore / Sideloadly. |
@@ -45,4 +46,4 @@
 TikTok Favorites and Liked, the menu bar and quick capture are Mac-only; Watchlist and Gallery are on Mac and Android.
 
 ---
-InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Meta, X, YouTube or TikTok. Download only content you're allowed to keep.
+InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Facebook, Meta, X, YouTube or TikTok. Download only content you're allowed to keep.
