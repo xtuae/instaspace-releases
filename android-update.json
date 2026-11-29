@@ -1,17 +1,17 @@
 {
-  "version": "1.3.4",
-  "versionCode": 134,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk",
-  "sha256": "71b336484d69fcdfcc95d74c4bafea127b5f3c1a39812f4b7cdd476dcc741bd6",
+  "version": "1.3.6",
+  "versionCode": 136,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.6/InstaSpace-1.3.6.apk",
+  "sha256": "b0f39ecf72bad003702948249bed4cb2506c184efc56c596b36069af2e0596c8",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk",
-      "sha256": "71b336484d69fcdfcc95d74c4bafea127b5f3c1a39812f4b7cdd476dcc741bd6"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.6/InstaSpace-1.3.6.apk",
+      "sha256": "b0f39ecf72bad003702948249bed4cb2506c184efc56c596b36069af2e0596c8"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4-32bit.apk",
-      "sha256": "23129e0f298631b849ca6b39dd8d718586af5eb7985581d39791c3fa480bd221"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.6/InstaSpace-1.3.6-32bit.apk",
+      "sha256": "0db099335027f5301dbbe7e08ed281bee3d20e7a5979ddbc738170b2ead5deab"
     }
   },
-  "notes": "InstaSpace 1.3.4 for Android\n\n• Unsaving on Instagram and removing X bookmarks no longer stops working after a few posts. InstaSpace goes slower, notices when a site limits it, pauses for 10 minutes and tries again, and only counts a post as removed once the site confirms it. Settings → Unsave audit lets you share a log of every attempt.\n• The browsers InstaSpace works in stay hidden. New: Show browser, next to Stop while a run is going, shows the page for the screen you are on (Instagram, X or TikTok). Close it and the run carries on.\n• New: Scheduled runs (Settings). Download new Instagram saves, X Bookmarks and TikTok Favorites or Liked every 6 or 12 hours, or once a day at a time you choose. Runs in the background when the phone is online.\n• New: TikTok sign-in (Settings → Accounts). Download your TikTok Favorites or Liked videos.\n• New: Activity → Runs. Every run is summarised: downloaded, skipped, unsaved, failed and rate-limited, with the failed files and why.\n• Downloads: search captions and file names, and filter by status, type and source. Activity can be filtered by date."
+  "notes": "InstaSpace 1.3.6 for Android\n\n• New: Threads. Sign in on threads.com and download the photos and videos from the posts you saved. Saved to Threads/Saved.\n• New: Facebook. Paste or share facebook.com and fb.watch video and reel links; public ones download without signing in. Sign in on facebook.com to download the videos you saved. Saved to Facebook/Links and Facebook/Saved.\n• Threads and Facebook are under More in the bottom bar, next to YouTube. Choose Latest 20, 50, 100, 250 or All, and use Stop or Show browser while a run is going. Already-downloaded posts are skipped and nothing is removed from the sites.\n• Threads and Facebook sign-ins (Settings → Accounts, or on their screens) are kept apart from your Instagram accounts when Android System WebView supports profiles.\n• Scheduled runs (Settings) can now include Threads Saved posts and Facebook Saved videos. Each run is summarised in Activity → Runs."
 }
