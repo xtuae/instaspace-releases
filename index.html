@@ -4,164 +4,259 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InstaSpace</title>
-<meta name="description" content="InstaSpace saves Instagram reels, posts, stories, saved posts and profiles, your Threads saves, Facebook videos, X Bookmarks, YouTube videos and TikTok videos. For Mac, Windows, Android and iPhone.">
+<meta name="description" content="InstaSpace downloads what you saved on Instagram, Threads, Facebook, X, YouTube, TikTok, Pinterest and Reddit to your own computer or phone. Free for Mac, Windows, Android and iPhone.">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#fff; --ink:#17181c; --muted:#5f616b; --line:#e3e4e8; --soft:#f5f5f7; --accent:#2f3aa0; --ok:#1f9d55; --btn:#17181c; --btnInk:#fff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#111216; --ink:#ececf0; --muted:#a2a4ad; --line:#2a2b31; --soft:#191a1f; --accent:#9aa3ff; --ok:#3ccf7d; --btn:#ececf0; --btnInk:#111216; }
+  :root {
+    --bg:#f7f6f3; --surface:#ffffff; --ink:#111114; --muted:#64646c; --faint:#9a9aa2; --line:#e4e2dd;
+    --accent:#e0325c; --deep:#16173a; --deepInk:#f3f2ff; --deepMuted:#a9aad0; --ok:#178a4c;
+    --btn:#111114; --btnInk:#ffffff; --shadow:0 1px 2px rgba(17,17,20,.06), 0 24px 60px -24px rgba(17,17,20,.28);
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  a { color:var(--accent); }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
-  header { border-bottom:1px solid var(--line); }
-  header .wrap { display:flex; align-items:center; gap:10px; height:56px; }
-  header img { width:28px; height:28px; border-radius:7px; box-shadow:0 0 0 1px var(--line); }
-  header b { font-size:17px; }
-  header nav { margin-left:auto; display:flex; gap:18px; font-size:14px; }
-  header nav a { color:var(--muted); text-decoration:none; }
-  @media (max-width:600px) { header nav { display:none; } }
-  .hero { padding-top:56px; padding-bottom:32px; }
-  .hero img.logo { width:88px; height:88px; border-radius:20px; box-shadow:0 0 0 1px var(--line); }
-  h1 { font-size:40px; line-height:1.15; margin:18px 0 10px; letter-spacing:-.02em; }
-  .hero p { color:var(--muted); font-size:18px; max-width:640px; margin:0 0 24px; }
-  .dl { display:flex; flex-wrap:wrap; gap:10px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:9px; font-weight:600; text-decoration:none; background:var(--btn); color:var(--btnInk); }
-  .btn.alt { background:transparent; color:var(--ink); border:1px solid var(--line); }
-  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-  .btn.off { background:transparent; color:var(--muted); border:1px dashed var(--line); cursor:default; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0c0c10; --surface:#15151b; --ink:#f2f1ee; --muted:#a3a3ad; --faint:#6f6f78; --line:#25252d;
+      --accent:#ff5c80; --deep:#121331; --deepInk:#f3f2ff; --deepMuted:#9d9ec8; --ok:#3fcf82;
+      --btn:#f2f1ee; --btnInk:#0c0c10; --shadow:0 1px 2px rgba(0,0,0,.4), 0 30px 70px -28px rgba(0,0,0,.7);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  h1, h2, h3, .display { font-family:"Inter Tight", -apple-system, system-ui, sans-serif; letter-spacing:-.02em; }
   .i { width:18px; height:18px; flex:none; }
-  .meta { color:var(--muted); font-size:14px; margin-top:14px; }
-  .stats { display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
-  .stats div { display:flex; flex-direction:column; }
-  .stats b { font-size:22px; font-variant-numeric:tabular-nums; }
-  .stats span { color:var(--muted); font-size:13px; }
-  section { padding:36px 0; border-top:1px solid var(--line); }
-  h2 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
-  .lead { color:var(--muted); margin:0 0 22px; }
-  .shot { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
-  .cap { color:var(--muted); font-size:14px; margin:8px 0 0; }
-  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-  .phones { display:flex; gap:12px; }
-  .phones img { width:50%; border-radius:14px; border:1px solid var(--line); }
-  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
-  .sites { display:grid; grid-template-columns:repeat(2,1fr); gap:14px 28px; }
-  @media (max-width:760px) { .sites { grid-template-columns:1fr; } }
-  .site h3 { display:flex; align-items:center; gap:8px; margin:0 0 4px; font-size:17px; }
-  .site ul { margin:0; padding-left:20px; color:var(--muted); }
+  .ok { color:var(--ok); }
+  .no { color:var(--faint); }
+
+  header { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid transparent; }
+  header.scrolled { border-bottom-color:var(--line); }
+  header .wrap { display:flex; align-items:center; gap:10px; height:60px; }
+  header img { width:26px; height:26px; border-radius:7px; }
+  header b { font-family:"Inter Tight", system-ui, sans-serif; font-weight:700; letter-spacing:-.01em; }
+  header nav { margin-left:auto; display:flex; gap:26px; font-size:14px; }
+  header nav a { color:var(--muted); text-decoration:none; }
+  header nav a:hover { color:var(--ink); }
+  header nav a.cta { color:var(--ink); font-weight:600; }
+  @media (max-width:720px) { header nav a:not(.cta) { display:none; } }
+
+  .hero { padding:84px 0 0; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-bottom:26px; }
+  .eyebrow b { color:var(--accent); font-weight:600; white-space:nowrap; }
+  .eyebrow i { width:1px; height:12px; background:var(--line); }
+  h1 { font-size:clamp(44px, 7.4vw, 96px); line-height:.96; font-weight:800; margin:0; max-width:11ch; letter-spacing:-.045em; }
+  h1 em { font-style:normal; color:var(--accent); }
+  .hero .sub { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr); gap:48px; align-items:end; margin-top:36px; }
+  .hero p.lede { font-size:19px; color:var(--muted); margin:0; max-width:56ch; }
+  .hero p.lede b { color:var(--ink); font-weight:600; }
+  .counts { display:flex; gap:34px; justify-content:flex-end; }
+  .counts div { display:flex; flex-direction:column; align-items:flex-end; }
+  .counts b { font-family:"Inter Tight", system-ui, sans-serif; font-size:40px; line-height:1; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+  .counts span { color:var(--muted); font-size:13px; margin-top:6px; }
+  @media (max-width:820px) { .hero .sub { grid-template-columns:1fr; gap:28px; } .counts { justify-content:flex-start; } .counts div { align-items:flex-start; } }
+
+  .dl { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
+  .btn { display:inline-flex; align-items:center; gap:9px; height:46px; padding:0 18px; border-radius:12px; font-weight:600; font-size:15px; text-decoration:none; background:var(--btn); color:var(--btnInk); border:1px solid var(--btn); transition:transform .15s ease, background .15s ease, border-color .15s ease; }
+  .btn:hover { transform:translateY(-1px); }
+  .btn:focus-visible, summary:focus-visible, header nav a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .btn.alt { background:transparent; color:var(--ink); border-color:var(--line); }
+  .btn.alt:hover { border-color:var(--ink); }
+  .meta { color:var(--faint); font-size:13px; margin-top:16px; }
+
+  .stage { position:relative; margin-top:72px; }
+  .stage::before { content:""; position:absolute; left:0; right:0; top:38%; bottom:0; background:var(--deep); }
+  .stage .wrap { position:relative; padding-bottom:72px; }
+  .window { border-radius:14px; overflow:hidden; box-shadow:var(--shadow); border:1px solid color-mix(in srgb, var(--ink) 12%, transparent); background:#1e1e1e; }
+  .window img { display:block; width:100%; height:auto; }
+  .works { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 30px; margin:44px 0 0; padding:0; list-style:none; color:var(--deepMuted); }
+  .works span { color:var(--deepInk); font-size:14px; margin-right:6px; }
+  .works li { font-family:"Inter Tight", system-ui, sans-serif; font-size:clamp(20px, 2.6vw, 30px); font-weight:600; letter-spacing:-.02em; }
+
+  section { padding:110px 0; }
+  .kicker { font-size:13px; font-weight:600; color:var(--accent); letter-spacing:.02em; margin:0 0 14px; }
+  h2 { font-size:clamp(34px, 4.6vw, 56px); line-height:1.02; font-weight:700; margin:0; max-width:18ch; letter-spacing:-.035em; }
+  .intro { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:end; margin-bottom:56px; }
+  .intro p { color:var(--muted); font-size:17px; margin:0; max-width:52ch; }
+  @media (max-width:820px) { .intro { grid-template-columns:1fr; gap:18px; } }
+
+  .features { display:grid; grid-template-columns:repeat(3, 1fr); column-gap:40px; row-gap:52px; }
+  .features article { border-top:1px solid var(--line); padding-top:22px; }
+  .features .n { font-family:"Inter Tight", system-ui, sans-serif; font-size:13px; font-weight:600; color:var(--faint); font-variant-numeric:tabular-nums; }
+  .features h3 { font-size:22px; line-height:1.15; font-weight:700; margin:10px 0 10px; letter-spacing:-.02em; }
+  .features p { color:var(--muted); margin:0; font-size:15.5px; }
+  @media (max-width:900px) { .features { grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:600px) { .features { grid-template-columns:1fr; row-gap:36px; } }
+
+  .platforms { display:grid; grid-template-columns:1.7fr 1fr; gap:40px; align-items:center; }
+  .platforms figure { margin:0; }
+  .platforms figcaption { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:14px; margin-top:14px; }
+  .phones { display:flex; gap:16px; justify-content:center; }
+  .phones img { width:calc(50% - 8px); max-width:200px; border-radius:22px; border:1px solid var(--line); box-shadow:var(--shadow); display:block; }
+  .phones img:last-child { transform:translateY(24px); }
+  @media (max-width:820px) { .platforms { grid-template-columns:1fr; } .phones img:last-child { transform:none; } }
+
+  .compare { border-top:1px solid var(--line); }
   table { width:100%; border-collapse:collapse; font-size:15px; }
-  th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:center; }
-  th:first-child, td:first-child { text-align:left; }
-  th { font-size:14px; color:var(--muted); font-weight:600; }
-  .ok { color:var(--ok); width:17px; height:17px; vertical-align:middle; }
-  .no { color:var(--muted); }
+  thead th { font-family:"Inter Tight", system-ui, sans-serif; font-size:14px; font-weight:600; color:var(--muted); text-align:center; padding:16px 8px; border-bottom:1px solid var(--line); }
+  thead th:first-child { text-align:left; }
+  tbody th { text-align:left; font-weight:400; padding:13px 8px 13px 0; border-bottom:1px solid var(--line); }
+  tbody td { text-align:center; padding:13px 8px; border-bottom:1px solid var(--line); width:15%; }
+  tbody tr:hover { background:color-mix(in srgb, var(--ink) 3%, transparent); }
   .scroll { overflow-x:auto; }
-  .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-  @media (max-width:760px) { .steps { grid-template-columns:1fr; } }
-  .step h3 { display:flex; align-items:center; gap:8px; font-size:17px; margin:0 0 6px; }
-  .step ol { margin:0 0 12px; padding-left:20px; color:var(--muted); font-size:15px; }
-  .note { background:var(--soft); border-radius:10px; padding:12px 14px; color:var(--muted); font-size:14px; margin-top:20px; }
-  footer { border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:13px; }
+  .compare-note { color:var(--muted); font-size:14px; margin-top:18px; }
+
+  .install { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:28px; display:flex; flex-direction:column; }
+  .card h3 { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:700; margin:0; letter-spacing:-.02em; }
+  .card h3 .i { width:22px; height:22px; color:var(--muted); }
+  .card .ver { color:var(--faint); font-size:13px; margin:4px 0 16px; }
+  .card ol { margin:0 0 22px; padding-left:20px; color:var(--muted); font-size:15px; }
+  .card ol li + li { margin-top:4px; }
+  .card .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+  .card .more { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .card .more .btn { height:40px; font-size:14px; padding:0 14px; }
+  .card .fine { color:var(--faint); font-size:13px; margin:14px 0 0; }
+  .card code { font-size:12.5px; background:color-mix(in srgb, var(--ink) 6%, transparent); padding:1px 5px; border-radius:5px; word-break:break-all; }
+  @media (max-width:820px) { .install { grid-template-columns:1fr; } }
+
+  .faq { display:grid; grid-template-columns:1fr 1.4fr; gap:48px; }
+  details { border-top:1px solid var(--line); padding:20px 0; }
+  details:last-child { border-bottom:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:16px; font-family:"Inter Tight", system-ui, sans-serif; font-size:19px; font-weight:600; letter-spacing:-.01em; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--faint); font-weight:400; font-size:22px; line-height:1; transition:transform .2s ease; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { color:var(--muted); margin:12px 0 0; max-width:60ch; }
+  @media (max-width:820px) { .faq { grid-template-columns:1fr; gap:24px; } }
+
+  .closing { background:var(--deep); color:var(--deepInk); padding:100px 0; }
+  .closing h2 { max-width:16ch; }
+  .closing p { color:var(--deepMuted); font-size:17px; margin:18px 0 0; max-width:52ch; }
+  .closing .btn { background:var(--deepInk); color:var(--deep); border-color:var(--deepInk); }
+  .closing .btn.alt { background:transparent; color:var(--deepInk); border-color:color-mix(in srgb, var(--deepInk) 30%, transparent); }
+
+  footer { padding:36px 0 48px; color:var(--faint); font-size:13px; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="icon.png" alt=""><b>InstaSpace</b>
-  <nav><a href="#apps">Apps</a><a href="#sites">What it saves</a><a href="#compare">Compare</a><a href="#install">Install</a></nav></div></header>
+<header id="top"><div class="wrap"><img src="icon.png" alt=""><b>InstaSpace</b>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#apps">Apps</a><a href="#compare">Compare</a><a href="#faq">Questions</a><a class="cta" href="#install">Download</a></nav>
+</div></header>
 
-<div class="wrap hero">
-  <img class="logo" src="icon.png" alt="InstaSpace icon">
-  <h1>Save what you find on Instagram, Threads, Facebook, X, YouTube and TikTok.</h1>
-  <p>InstaSpace downloads reels, posts, stories, saved posts and whole profiles, your Threads saves, Facebook videos, X Bookmarks, YouTube videos and TikTok videos to your own computer or phone, in tidy folders, and never downloads the same thing twice.</p>
+<main>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow"><b>Version 1.3.6</b><i></i>Free for Mac, Windows, Android and iPhone</div>
+  <h1>Everything you saved, <em>kept.</em></h1>
+  <div class="sub">
+    <p class="lede">InstaSpace downloads your <b>saved posts, reels, stories, bookmarks and favorites</b> into tidy folders on your own computer or phone, and never downloads the same thing twice.</p>
+    <div class="counts" id="counts" hidden></div>
+  </div>
   <div class="dl">
-    <a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-1.3.6.dmg"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></svg>Mac</a>
-    <a class="btn" href="https://github.com/xtuae/instaspace-windows/releases/download/v1.3.5/InstaSpace-Setup-1.3.5.exe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg>Windows</a>
-    <a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>Android</a>
-    <a class="btn" href="#install-iphone"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="10" height="14" x="3" y="8" rx="2" /> <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4" /> <path d="M8 18h.01" /></svg>iPhone (TrollStore)</a>
-    <a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-Feature-Guide.pdf"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 13h4" /><path d="M10 17h4" /></svg>Feature guide</a>
+    <a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-1.3.6.dmg"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg><span>Mac</span></a>
+    <a class="btn" href="https://github.com/xtuae/instaspace-windows/releases/download/v1.3.6/InstaSpace-Setup-1.3.6.exe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Windows</span></a>
+    <a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span>Android</span></a>
+    <a class="btn" href="#install-iphone"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="10" height="14" x="3" y="8" rx="2"/><path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4"/><path d="M8 18h.01"/></svg><span>iPhone</span></a>
+    <a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-Feature-Guide.pdf"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4M10 17h4"/></svg><span>Feature guide</span></a>
   </div>
-  <div class="meta">Version 1.3.6 · macOS 14+ · Windows 10/11 · Android 8+ · iOS 15+ with TrollStore · Free</div>
-  <div class="stats" id="stats" hidden></div>
-</div>
+  <div class="meta">macOS 14+ · Windows 10 and 11 · Android 8+ · iOS 15+ with TrollStore</div>
+</div></div>
 
-<section id="apps"><div class="wrap">
-  <h2>The same app on every computer and phone</h2>
-  <p class="lead">One sidebar on Mac and Windows, tabs on Android. Your sign-in happens on each site's own page; InstaSpace never sees your password.</p>
-  <img class="shot" src="img/mac.jpg" alt="InstaSpace on Mac">
-  <p class="cap">Mac</p>
-  <div class="grid" style="margin-top:24px">
-    <div><img class="shot" src="img/windows.jpg" alt="InstaSpace on Windows"><p class="cap">Windows</p></div>
-    <div><div class="phones"><img src="img/android.jpg" alt="InstaSpace on Android"><img src="img/android-settings.jpg" alt="InstaSpace settings on Android"></div><p class="cap">Android</p></div>
+<div class="stage"><div class="wrap">
+  <div class="window"><img src="img/mac.jpg" width="1180" height="780" alt="InstaSpace on Mac: the sidebar lists Instagram, other sites and your library"></div>
+  <ul class="works" aria-label="Works with"><span>Works with</span><li>Instagram</li><li>Threads</li><li>Facebook</li><li>X</li><li>YouTube</li><li>TikTok</li><li>Pinterest</li><li>Reddit</li></ul>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <div class="intro">
+    <div><p class="kicker">What it does</p><h2>Built for the things you meant to come back to.</h2></div>
+    <p>Public links work without an account. For your own saves, you sign in on each site's own page; InstaSpace never sees your password, and your files never leave your device.</p>
+  </div>
+  <div class="features"><article><span class="n">01</span><h3>Saved, not scrolled past</h3><p>Saved posts and collections download in batches you control. When a post is safely on disk, InstaSpace can unsave it for you, slowly enough that Instagram doesn't push back.</p></article><article><span class="n">02</span><h3>Stories, highlights, whole profiles</h3><p>Current stories, highlight albums and every post on a profile, including the Reels and Tagged tabs. The Watchlist checks the accounts you choose on a schedule.</p></article><article><span class="n">03</span><h3>Bookmarks and favorites</h3><p>Your X Bookmarks at original quality, Threads saves, Facebook saved videos, TikTok Favorites and Liked, Pinterest pins and Reddit saves.</p></article><article><span class="n">04</span><h3>YouTube, the way you want it</h3><p>MP4 up to 4K, M4A or MP3. Whole playlists and channels land in their own folder, numbered in order. Watch Later and Liked work with your browser's sign-in.</p></article><article><span class="n">05</span><h3>A library, not a pile</h3><p>Tidy folders, a gallery with favourites and tags, a full-screen viewer and a duplicate finder. Every download is in the history with its caption, so you can find it again.</p></article><article><span class="n">06</span><h3>Runs while you're away</h3><p>Scheduled runs pick up new saves every few hours. Each run leaves a short report: what downloaded, what was skipped, and why anything failed.</p></article></div>
+</div></section>
+
+<section id="apps" style="padding-top:0"><div class="wrap">
+  <div class="intro">
+    <div><p class="kicker">Every device</p><h2>One app on your computer and your phone.</h2></div>
+    <p>A sidebar on Mac and Windows, tabs on Android. The same downloads, the same history, the same tidy folders.</p>
+  </div>
+  <div class="platforms">
+    <figure><div class="window"><img src="img/windows.jpg" width="1180" height="800" loading="lazy" alt="InstaSpace on Windows"></div><figcaption><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</figcaption></figure>
+    <figure><div class="phones"><img src="img/android.jpg" width="445" height="1000" loading="lazy" alt="InstaSpace on Android"><img src="img/android-settings.jpg" width="445" height="1000" loading="lazy" alt="InstaSpace settings on Android"></div><figcaption style="justify-content:center;margin-top:44px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Android</figcaption></figure>
   </div>
 </div></section>
 
-<section id="sites"><div class="wrap">
-  <h2>What it saves</h2>
-  <p class="lead">Public links work without an account. Saved posts, stories and profiles use your own signed-in session.</p>
-  <div class="sites">
-    <div class="site"><h3><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</h3><ul>
-    <div class="site"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>Threads</h3><ul><li>Photos and videos from the posts you saved (Mac)</li><li>Carousels in full, with captions kept in your history</li><li>You sign in on Threads' own page</li></ul></div>
-    <div class="site"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M15 8h-1.5A2.5 2.5 0 0 0 11 10.5V21" /><path d="M8.5 13h6" /></svg>Facebook</h3><ul><li>Videos and reels from links, no sign-in for public videos (Mac)</li><li>The videos you saved, after signing in on Facebook's own page</li><li>Paste, drop or use the menu bar</li></ul></div>
-      <li>Reels, posts and carousels from links</li><li>Saved posts and collections, with optional un-save after download</li>
-      <li>Stories and highlights</li><li>Whole profiles: posts, Reels tab or Tagged</li><li>Watchlist: chosen accounts checked automatically</li></ul></div>
-    <div class="site"><h3><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</h3><ul><li>Your Bookmarks, photos at original size and best-quality video</li><li>Remove bookmarks once they're saved</li><li>Posts from links</li></ul></div>
-    <div class="site"><h3><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</h3><ul><li>MP4 up to 4K, M4A or MP3</li><li>Whole playlists and channels, each in its own folder</li><li>No account needed</li></ul></div>
-    <div class="site"><h3><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</h3><ul><li>Videos from links, without the watermark when available</li><li>Your Favorites and Liked videos (Mac)</li><li>Not available where TikTok is blocked, such as India</li></ul></div>
+<section id="compare" style="padding-top:0"><div class="wrap">
+  <div class="intro">
+    <div><p class="kicker">Compare</p><h2>What each app can do.</h2></div>
+    <p>The Mac app gets new sites first. The iPhone app covers Instagram links, saved posts, stories and X Bookmarks.</p>
   </div>
-</div></section>
-
-<section id="compare"><div class="wrap">
-  <h2>Compare the apps</h2>
-  <p class="lead">The iPhone and iPad app installs with TrollStore; see Install.</p>
   <div class="scroll"><table>
-    <tr><th></th><th>Mac</th><th>Windows</th><th>Android</th></tr>
-    <tr><td>Instagram links, no sign-in</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>Saved posts and collections, un-save</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>Stories and highlights</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>Profiles: posts, Reels tab, Tagged</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>X Bookmarks and links</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>YouTube: MP4, M4A, MP3, playlists</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>TikTok links</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>Threads saved posts</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><td>Facebook videos and saved videos</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><td>TikTok Favorites and Liked</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><td>Multiple Instagram accounts</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>Watchlist and Gallery</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><span class="no">—</span></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr><tr><td>Menu bar mini-app</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr><tr><td>Updates itself</td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td></tr>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Mac</th><th scope="col">Windows</th><th scope="col">Android</th></tr></thead>
+    <tbody><tr><th scope="row">Instagram links, no sign-in</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">Saved posts and collections, unsave after download</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">Stories, highlights and profiles</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">X Bookmarks</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">YouTube: MP4, M4A, MP3 and playlists</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">TikTok links</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">TikTok Favorites and Liked</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">Threads saved posts</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td></tr><tr><th scope="row">Facebook videos and saved videos</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td></tr><tr><th scope="row">Pinterest and Reddit saves</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td><td><span class="no" aria-label="Not available">–</span></td></tr><tr><th scope="row">Scheduled runs and run reports</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">Watchlist</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">Gallery</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr><tr><th scope="row">Favourites, tags and duplicate finder</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td><td><span class="no" aria-label="Not available">–</span></td></tr><tr><th scope="row">Menu bar</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><span class="no" aria-label="Not available">–</span></td><td><span class="no" aria-label="Not available">–</span></td></tr><tr><th scope="row">Updates itself</th><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="i ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></td></tr></tbody>
   </table></div>
 </div></section>
 
-<section id="install"><div class="wrap">
-  <h2>Install</h2>
-  <p class="lead">Free downloads, straight from this site's GitHub releases.</p>
-  <div class="steps">
-    <div class="step"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></svg>Mac</h3><ol><li>Open <b>InstaSpace-1.3.6.dmg</b> and drag the app to Applications.</li><li>First launch: right-click the app and choose <b>Open</b>.</li></ol>
-      <a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-1.3.6.dmg"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>Download for Mac</a></div>
-    <div class="step"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg>Windows</h3><ol><li>Run <b>InstaSpace-Setup-1.3.5.exe</b>.</li><li>If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</li></ol>
-      <a class="btn" href="https://github.com/xtuae/instaspace-windows/releases/download/v1.3.5/InstaSpace-Setup-1.3.5.exe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>Download for Windows</a></div>
-    <div class="step"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>Android</h3><ol><li>Download <b>InstaSpace-1.3.4.apk</b> on your phone and open it.</li><li>Allow your browser to install unknown apps, then tap <b>Install</b>.</li></ol>
-      <a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>Download APK</a>
-      <div class="btns"><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4-32bit.apk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>32-bit APK</a><a class="btn alt" href="https://xtuae.github.io/instaspace-releases/fdroid/repo?fingerprint=076AE4CC51B0863EB68A49CF369304C0EDCB1A48A5E1F12DD7E51E59A1995E9B"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>Add to F-Droid</a><a class="btn alt" href="obtainium://add/https://github.com/xtuae/instaspace-releases"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>Add to Obtainium</a></div>
-      <p class="cap">32-bit APK: for older phones. Add to F-Droid works in F-Droid, Droid-ify and Neo Store (or add <code>https://xtuae.github.io/instaspace-releases/fdroid/repo</code> by hand). In Obtainium, set "Filter release titles" to <code>Android</code>.</p></div>
-    <div class="step" id="install-iphone"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="10" height="14" x="3" y="8" rx="2" /> <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4" /> <path d="M8 18h.01" /></svg>iPhone and iPad</h3><ol><li>Install TrollStore (iOS 14.0 to 16.6.1, 16.7 RC and 17.0).</li><li>On the iPhone, tap <b>Install with TrollStore</b>, or download the .tipa and open it in TrollStore.</li></ol>
-      <a class="btn" href="apple-magnifier://install?url=https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4.tipa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>Install with TrollStore</a>
-      <a class="btn alt" href="https://github.com/opa334/TrollStore"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>Get TrollStore</a>
-      <div class="btns"><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4.tipa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>Download .tipa</a><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4-unsigned.ipa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>Unsigned IPA</a></div>
-      <p class="cap">Not on a TrollStore version? Use the unsigned IPA with AltStore or Sideloadly (re-sign every 7 days with a free Apple ID).</p></div>
+<section id="install" style="padding-top:0"><div class="wrap">
+  <div class="intro">
+    <div><p class="kicker">Download</p><h2>Free, straight from GitHub.</h2></div>
+    <p>No account, no tracking. The Mac, Windows and Android apps update themselves.</p>
   </div>
-  <div class="note">The Mac, Windows and Android apps update themselves; on iPhone, install the new .tipa over the old one. Downloads stay on your device: Downloads/InstaSpace on Mac and Windows, Download/InstaSpace on Android. Only download content you're allowed to keep.</div>
+  <div class="install">
+    <div class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>Mac</h3><p class="ver">Version 1.3.6 · macOS 14 or later</p>
+      <ol><li>Open <b>InstaSpace-1.3.6.dmg</b> and drag the app to Applications.</li><li>First launch: right-click the app and choose <b>Open</b>.</li></ol>
+      <div class="row"><a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-1.3.6.dmg"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download for Mac</span></a></div></div>
+    <div class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</h3><p class="ver">Version 1.3.6 · Windows 10 and 11</p>
+      <ol><li>Run <b>InstaSpace-Setup-1.3.6.exe</b>.</li><li>If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</li></ol>
+      <div class="row"><a class="btn" href="https://github.com/xtuae/instaspace-windows/releases/download/v1.3.6/InstaSpace-Setup-1.3.6.exe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download for Windows</span></a></div></div>
+    <div class="card"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Android</h3><p class="ver">Version 1.3.4 · Android 8 or later</p>
+      <ol><li>Download the APK on your phone and open it.</li><li>Allow your browser to install unknown apps, then tap <b>Install</b>.</li></ol>
+      <div class="row"><a class="btn" href="https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4.apk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download APK</span></a></div>
+      <div class="more"><a class="btn alt" href="https://xtuae.github.io/instaspace-releases/fdroid/repo?fingerprint=076AE4CC51B0863EB68A49CF369304C0EDCB1A48A5E1F12DD7E51E59A1995E9B"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Add to F-Droid</span></a><a class="btn alt" href="obtainium://add/https://github.com/xtuae/instaspace-releases"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Add to Obtainium</span></a><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.4/InstaSpace-1.3.4-32bit.apk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>32-bit APK</span></a></div>
+      <p class="fine">Add to F-Droid also works in Droid-ify and Neo Store, or add <code>https://xtuae.github.io/instaspace-releases/fdroid/repo</code> by hand. In Obtainium, set "Filter release titles" to <code>Android</code>. The 32-bit APK is for older phones.</p></div>
+    <div class="card" id="install-iphone"><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="10" height="14" x="3" y="8" rx="2"/><path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4"/><path d="M8 18h.01"/></svg>iPhone and iPad</h3><p class="ver">Version 1.3.4 · iOS 15 or later, with TrollStore</p>
+      <ol><li>Install TrollStore (iOS 14.0 to 16.6.1, 16.7 RC and 17.0).</li><li>On the iPhone, tap <b>Install with TrollStore</b>, or download the .tipa and open it in TrollStore.</li></ol>
+      <div class="row"><a class="btn" href="apple-magnifier://install?url=https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4.tipa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Install with TrollStore</span></a><a class="btn alt" href="https://github.com/opa334/TrollStore"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Get TrollStore</span></a></div>
+      <div class="more"><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4.tipa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download .tipa</span></a><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/ios-v1.3.4/InstaSpace-1.3.4-unsigned.ipa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Unsigned IPA</span></a></div>
+      <p class="fine">Not on a TrollStore version? Use the unsigned IPA with AltStore or Sideloadly, and re-sign it every 7 days with a free Apple ID.</p></div>
+  </div>
 </div></section>
 
-<footer><div class="wrap">InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Facebook, Meta, X, YouTube or TikTok. Site logos from Simple Icons (CC0); interface icons from Lucide (ISC).</div></footer>
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <div><p class="kicker">Questions</p><h2>Good to know.</h2></div>
+  <div><details><summary>Does InstaSpace see my password?</summary><p>No. You sign in on each site's own page inside the app, the same page you would see in a browser. InstaSpace only keeps the session the site gives back, on your device.</p></details><details><summary>Where do my files go?</summary><p>Downloads/InstaSpace on Mac and Windows, Download/InstaSpace on Android, in folders by source. Nothing is uploaded anywhere.</p></details><details><summary>Will it unsave my posts?</summary><p>Only if you turn that on, and only after every file of a post is on disk. It goes slowly, notices when a site limits it, and keeps a log of every attempt.</p></details><details><summary>How do updates work?</summary><p>The Mac, Windows and Android apps check for new versions and update themselves. Android can also update through F-Droid, Neo Store, Droid-ify or Obtainium. On iPhone, install the new .tipa over the old one.</p></details></div>
+</div></section>
+
+<div class="closing"><div class="wrap">
+  <h2>Keep what you found.</h2>
+  <p>Download InstaSpace for free. Only download content you're allowed to keep.</p>
+  <div class="dl"><a class="btn" href="#install"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Download InstaSpace</span></a><a class="btn alt" href="https://github.com/xtuae/instaspace-releases/releases/download/v1.3.6/InstaSpace-Feature-Guide.pdf"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4M10 17h4"/></svg><span>Feature guide</span></a></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><span>InstaSpace is an independent app and isn't affiliated with Instagram, Threads, Facebook, Meta, X, YouTube, TikTok, Pinterest or Reddit.</span><span>Interface icons: Lucide (ISC)</span></div></footer>
+
 <script>
-// Download counts from GitHub releases (downloads.json, refreshed by Scripts/download_stats.py).
+// Sticky header hairline once the page scrolls.
+const head = document.getElementById('top');
+addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 8), { passive: true });
+// Download counts from GitHub releases (downloads.json, refreshed daily by Scripts/publish_stats.sh).
 fetch('downloads.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !d.platforms) return;
-  const p = d.platforms, n = (k) => p[k] || 0;
-  const rows = [
-    ['Downloads', d.total_app_downloads],
-    ['Mac', n('Mac')], ['Windows', n('Windows')], ['Android', n('Android') + n('Android (32-bit)')], ['iPhone', n('iPhone')],
-  ];
-  const el = document.getElementById('stats');
-  const fmt = new Intl.NumberFormat();
-  rows.forEach(([label, value]) => {
-    const div = document.createElement('div');
-    const b = document.createElement('b'); b.textContent = fmt.format(value);
-    const s = document.createElement('span'); s.textContent = label;
-    div.append(b, s); el.append(div);
-  });
-  const when = document.createElement('div');
-  const s = document.createElement('span');
-  s.textContent = 'Updated ' + new Date(d.generated).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-  when.style.justifyContent = 'flex-end'; when.append(s); el.append(when);
+  const p = d.platforms, n = (k) => p[k] || 0, fmt = new Intl.NumberFormat();
+  const el = document.getElementById('counts');
+  [['downloads', d.total_app_downloads], ['on Mac', n('Mac')], ['on Android', n('Android') + n('Android (32-bit)')], ['on Windows', n('Windows')]]
+    .forEach(([label, value]) => {
+      const div = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
+      b.textContent = fmt.format(value); s.textContent = label; div.append(b, s); el.append(div);
+    });
+  el.title = 'From GitHub release downloads, updated ' + new Date(d.generated).toLocaleDateString();
   el.hidden = false;
 }).catch(() => {});
 </script>
