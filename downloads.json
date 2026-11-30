@@ -1,18 +1,18 @@
 {
-  "generated": "2026-11-29T05:33:06+00:00",
-  "total_app_downloads": 47,
+  "generated": "2026-11-30T03:30:13+00:00",
+  "total_app_downloads": 107,
   "platforms": {
-    "Mac": 18,
-    "Android": 12,
-    "Android (32-bit)": 9,
-    "Windows": 8,
-    "Feature guide": 7,
-    "iPhone": 0
+    "Mac": 30,
+    "Android": 24,
+    "Android (32-bit)": 19,
+    "Windows": 18,
+    "iPhone": 16,
+    "Feature guide": 15
   },
   "update_checks": {
-    "Mac": 22,
-    "Android": 0,
-    "Windows": 6
+    "Mac": 29,
+    "Android": 3,
+    "Windows": 12
   },
   "by_version": [
     {
@@ -28,7 +28,17 @@
     {
       "platform": "Android",
       "version": "1.3.4",
-      "downloads": 0
+      "downloads": 10
+    },
+    {
+      "platform": "Android",
+      "version": "1.3.6",
+      "downloads": 7
+    },
+    {
+      "platform": "Android",
+      "version": "1.3.7",
+      "downloads": 5
     },
     {
       "platform": "Mac",
@@ -63,7 +73,22 @@
     {
       "platform": "Mac",
       "version": "1.3.5",
-      "downloads": 0
+      "downloads": 3
+    },
+    {
+      "platform": "Mac",
+      "version": "1.3.6",
+      "downloads": 5
+    },
+    {
+      "platform": "Mac",
+      "version": "1.3.7",
+      "downloads": 2
+    },
+    {
+      "platform": "Mac",
+      "version": "1.3.8",
+      "downloads": 2
     },
     {
       "platform": "Windows",
@@ -83,12 +108,22 @@
     {
       "platform": "Windows",
       "version": "1.3.5",
-      "downloads": 0
+      "downloads": 4
+    },
+    {
+      "platform": "Windows",
+      "version": "1.3.6",
+      "downloads": 4
+    },
+    {
+      "platform": "Windows",
+      "version": "1.3.7",
+      "downloads": 2
     },
     {
       "platform": "iPhone",
       "version": "1.3.4",
-      "downloads": 0
+      "downloads": 16
     }
   ]
 }
