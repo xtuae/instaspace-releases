@@ -1,17 +1,17 @@
 {
-  "version": "1.3.10",
-  "versionCode": 140,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.10/InstaSpace-1.3.10.apk",
-  "sha256": "6ed7bc0c4e359222661c8568238b99565f5df01294706cdff484e812e68dd9b8",
+  "version": "1.3.11",
+  "versionCode": 141,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.11/InstaSpace-1.3.11.apk",
+  "sha256": "4d37b0fdb6344568940bca0f20b695faf67447aa431498add09a0e0e899f93e0",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.10/InstaSpace-1.3.10.apk",
-      "sha256": "6ed7bc0c4e359222661c8568238b99565f5df01294706cdff484e812e68dd9b8"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.11/InstaSpace-1.3.11.apk",
+      "sha256": "4d37b0fdb6344568940bca0f20b695faf67447aa431498add09a0e0e899f93e0"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.10/InstaSpace-1.3.10-32bit.apk",
-      "sha256": "ce180e4e89621489ba47357ad2eb4a6cb0764c133b9e72e53199e8b76a899651"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.11/InstaSpace-1.3.11-32bit.apk",
+      "sha256": "e6edcb27fa440309f41413a9a6330188a99348a769fef760c21c898d67b9ca2b"
     }
   },
-  "notes": "InstaSpace 1.3.10 for Android\n\n• New: built-in Tor for region-blocked videos. In Settings → Region-blocked videos, choose \"Tor (built in)\" and pick an exit country. Tor (the official build from torproject.org) is included in the app, so there is nothing else to install.\n• Exit countries are limited to the ones that carry most Tor traffic (the Netherlands, Germany, the United States, Austria, Sweden, France, Norway and Romania today), so connections are reliable. The list updates daily from the Tor Project's relay directory.\n• Tor starts only when a video needs it and stops when InstaSpace closes. Test Tor confirms the connection and the country downloads will come from. Only the download engine uses Tor; your signed-in pages never do. Tor is slower than a normal connection, and YouTube sometimes refuses it; InstaSpace tells you when that happens.\n• Settings → About now holds your version, Check for Updates, the website, the feature guide and GitHub."
+  "notes": "InstaSpace 1.3.11 for Android\n\n• X videos that X's media server refuses are now fetched again by the download engine, signed in to X, instead of just failing.\n• With Tor or your own proxy switched on (either setting), those videos are retried once through it. Videos withheld in your country can download this way; videos X disabled everywhere cannot.\n• Errors now say which site refused a file, and when X has disabled a video (for example after a copyright report) or withholds a post in some countries, the reason is shown first."
 }
