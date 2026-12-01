@@ -1,17 +1,17 @@
 {
-  "version": "1.3.8",
-  "versionCode": 138,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.8/InstaSpace-1.3.8.apk",
-  "sha256": "fb91e2ca8d24422325e35445f7f00c1c5123cc400e4dbddd84adc3331694b244",
+  "version": "1.3.9",
+  "versionCode": 139,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.9/InstaSpace-1.3.9.apk",
+  "sha256": "8ee67d513444b02983aace0bcfc4a227d3a19a78a7b20b03cac887f499af09dd",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.8/InstaSpace-1.3.8.apk",
-      "sha256": "fb91e2ca8d24422325e35445f7f00c1c5123cc400e4dbddd84adc3331694b244"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.9/InstaSpace-1.3.9.apk",
+      "sha256": "8ee67d513444b02983aace0bcfc4a227d3a19a78a7b20b03cac887f499af09dd"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.8/InstaSpace-1.3.8-32bit.apk",
-      "sha256": "5401b2215d4f2987c29706ca5ba9f42ef776249ee2f897a759c337862d269fe9"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.9/InstaSpace-1.3.9-32bit.apk",
+      "sha256": "e5557a54962b972a5b1bb8f29d33aa617ba977c54faafd5de2ad404ed7dfad73"
     }
   },
-  "notes": "InstaSpace 1.3.8 for Android\n\n• New: region-blocked videos. When YouTube, TikTok, Facebook or Reddit won't serve a video in your country, InstaSpace now says so clearly instead of showing a raw error.\n• Add a proxy in Settings → Region-blocked videos (SOCKS5 or HTTP, such as the proxy your VPN provider offers) and those videos are retried through it automatically. Test Proxy shows which country downloads will come from. You can also use the proxy for every video download.\n• Only the download engine uses the proxy. Your signed-in pages keep your normal connection, so Instagram and the others see no change."
+  "notes": "InstaSpace 1.3.9 for Android\n\n• Downloads now run in batches everywhere: X Bookmarks, TikTok Favorites and Liked, Threads and Facebook saved lists. InstaSpace reads one batch, waits until it has downloaded, then pauses before reading the next. Nothing piles up in the queue.\n• X Bookmarks with \"Remove from Bookmarks after download\": each batch leaves your Bookmarks as soon as it has downloaded, instead of waiting for the whole run. Posts that failed keep their bookmark.\n• Posts per batch and the pause between batches are in Settings → Downloads and apply to every site."
 }
