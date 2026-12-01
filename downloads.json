@@ -1,16 +1,16 @@
 {
-  "generated": "2026-11-30T03:30:13+00:00",
-  "total_app_downloads": 107,
+  "generated": "2026-12-01T03:30:05+00:00",
+  "total_app_downloads": 108,
   "platforms": {
     "Mac": 30,
-    "Android": 24,
+    "Android": 25,
     "Android (32-bit)": 19,
     "Windows": 18,
     "iPhone": 16,
     "Feature guide": 15
   },
   "update_checks": {
-    "Mac": 29,
+    "Mac": 30,
     "Android": 3,
     "Windows": 12
   },
@@ -38,7 +38,7 @@
     {
       "platform": "Android",
       "version": "1.3.7",
-      "downloads": 5
+      "downloads": 6
     },
     {
       "platform": "Mac",
