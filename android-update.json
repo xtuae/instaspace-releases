@@ -1,17 +1,17 @@
 {
-  "version": "1.3.11",
-  "versionCode": 141,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.11/InstaSpace-1.3.11.apk",
-  "sha256": "4d37b0fdb6344568940bca0f20b695faf67447aa431498add09a0e0e899f93e0",
+  "version": "1.3.12",
+  "versionCode": 142,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.12/InstaSpace-1.3.12.apk",
+  "sha256": "5656f661e77c229e0ba85a8535a07f6abb4ab1e84d976a5690d785de5fecc357",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.11/InstaSpace-1.3.11.apk",
-      "sha256": "4d37b0fdb6344568940bca0f20b695faf67447aa431498add09a0e0e899f93e0"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.12/InstaSpace-1.3.12.apk",
+      "sha256": "5656f661e77c229e0ba85a8535a07f6abb4ab1e84d976a5690d785de5fecc357"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.11/InstaSpace-1.3.11-32bit.apk",
-      "sha256": "e6edcb27fa440309f41413a9a6330188a99348a769fef760c21c898d67b9ca2b"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.12/InstaSpace-1.3.12-32bit.apk",
+      "sha256": "6cf554caab9cef0ba80b017dc2f6db1ae43cba881586654103affdd05d9f29a6"
     }
   },
-  "notes": "InstaSpace 1.3.11 for Android\n\n• X videos that X's media server refuses are now fetched again by the download engine, signed in to X, instead of just failing.\n• With Tor or your own proxy switched on (either setting), those videos are retried once through it. Videos withheld in your country can download this way; videos X disabled everywhere cannot.\n• Errors now say which site refused a file, and when X has disabled a video (for example after a copyright report) or withholds a post in some countries, the reason is shown first."
+  "notes": "InstaSpace 1.3.12 for Android\n\n• New: a notification when a new version is out. InstaSpace checks every 12 hours in the background (only when you're online) and when it opens; tap the notification to update. Turn it off in Settings → About."
 }
