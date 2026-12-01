@@ -1,17 +1,17 @@
 {
-  "version": "1.3.7",
-  "versionCode": 137,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.7/InstaSpace-1.3.7.apk",
-  "sha256": "aff8af305fdbd98cd29e0c098a8c7c5f23fcfee64997775a0c554c22c51398d1",
+  "version": "1.3.8",
+  "versionCode": 138,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.8/InstaSpace-1.3.8.apk",
+  "sha256": "fb91e2ca8d24422325e35445f7f00c1c5123cc400e4dbddd84adc3331694b244",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.7/InstaSpace-1.3.7.apk",
-      "sha256": "aff8af305fdbd98cd29e0c098a8c7c5f23fcfee64997775a0c554c22c51398d1"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.8/InstaSpace-1.3.8.apk",
+      "sha256": "fb91e2ca8d24422325e35445f7f00c1c5123cc400e4dbddd84adc3331694b244"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.7/InstaSpace-1.3.7-32bit.apk",
-      "sha256": "a53b8af1f798328b86b77863a96de58bd1e6b1f0ff6ba35bb39196f59f5a71d2"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.8/InstaSpace-1.3.8-32bit.apk",
+      "sha256": "5401b2215d4f2987c29706ca5ba9f42ef776249ee2f897a759c337862d269fe9"
     }
   },
-  "notes": "InstaSpace 1.3.7 for Android\n\n• New: single links for Threads, Reddit and Pinterest. Paste threads.com post links, reddit.com and redd.it post links (share links too), or pinterest.com pin and pin.it links into the site's Links box and tap Download links. Public posts download without signing in. Saved to Threads/Links, Reddit/Links and Pinterest/Links.\n• Reddit and Pinterest are new tabs under More, next to YouTube, Threads and Facebook. Signing in is optional and only needed for posts that are shown to signed-in users (Settings → Accounts, or on their screens).\n• Reddit images and galleries go to the normal download queue; Reddit videos (including GIFV, YouTube, RedGIFs and Streamable links) are downloaded by the download engine with sound.\n• Sharing a Threads, Reddit or Pinterest link to InstaSpace starts its download on the right tab. Links from other sites typed into the Instagram Links box are now sent to their own tabs instead of being skipped.\n• Show browser works for Reddit and Pinterest while links are being read. Downloads appear in Activity with the post's caption."
+  "notes": "InstaSpace 1.3.8 for Android\n\n• New: region-blocked videos. When YouTube, TikTok, Facebook or Reddit won't serve a video in your country, InstaSpace now says so clearly instead of showing a raw error.\n• Add a proxy in Settings → Region-blocked videos (SOCKS5 or HTTP, such as the proxy your VPN provider offers) and those videos are retried through it automatically. Test Proxy shows which country downloads will come from. You can also use the proxy for every video download.\n• Only the download engine uses the proxy. Your signed-in pages keep your normal connection, so Instagram and the others see no change."
 }
