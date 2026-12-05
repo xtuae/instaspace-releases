@@ -1,17 +1,17 @@
 {
-  "version": "1.3.13",
-  "versionCode": 143,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.13/InstaSpace-1.3.13.apk",
-  "sha256": "1eef350549422cc881e8424b069d9b018732a4476e0cc3474278af35ca5b473e",
+  "version": "1.3.14",
+  "versionCode": 144,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.14/InstaSpace-1.3.14.apk",
+  "sha256": "3dd8cb97cfd4d92ffb26cb084a665f176435c1aaeeb7d06653b60f0a6f401753",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.13/InstaSpace-1.3.13.apk",
-      "sha256": "1eef350549422cc881e8424b069d9b018732a4476e0cc3474278af35ca5b473e"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.14/InstaSpace-1.3.14.apk",
+      "sha256": "3dd8cb97cfd4d92ffb26cb084a665f176435c1aaeeb7d06653b60f0a6f401753"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.13/InstaSpace-1.3.13-32bit.apk",
-      "sha256": "a08ba9a2edbba3d6d4efde59297779134d11112ea3bf7ac9a6fd690f500f85cc"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.14/InstaSpace-1.3.14-32bit.apk",
+      "sha256": "38abaaf2cdecb5ab293f28e1c28d75ac47a4f1a0208ec5d8e5c9585e4cb6fd81"
     }
   },
-  "notes": "InstaSpace 1.3.13 for Android\n\n• New: copy a link, open InstaSpace, and it asks \"Download this link?\". Works for Instagram, X, YouTube, TikTok, Threads, Pinterest, Reddit and Facebook links, and for several links at once. Download sends them to the right tab and starts them.\n• It asks once per copy and ignores ordinary text. Turn it off in Settings → Downloads, or with \"Don't ask again\" in the prompt. Android shows a short \"pasted from your clipboard\" note when InstaSpace reads a new copy."
+  "notes": "InstaSpace 1.3.14 for Android\n\n• X: removing bookmarks no longer stops after 1–3. A click that didn't register used to count as \"X is rate-limiting\" and halted the run; now InstaSpace scrolls the post into view, clicks again if needed, and retries on the post's own page. Only a real refusal from X pauses removal.\n• Instagram: after a few hundred unsaves in a day Instagram limits for hours. InstaSpace now notices that and pauses for 3 hours with a clear message, instead of three 10-minute waits that couldn't help. A blank post page is loaded again before it counts as a limit, and the unsave log now records why each limit happened."
 }
