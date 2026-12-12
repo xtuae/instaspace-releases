@@ -1,17 +1,17 @@
 {
-  "version": "1.3.14",
-  "versionCode": 144,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.14/InstaSpace-1.3.14.apk",
-  "sha256": "3dd8cb97cfd4d92ffb26cb084a665f176435c1aaeeb7d06653b60f0a6f401753",
+  "version": "1.3.15",
+  "versionCode": 145,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.15/InstaSpace-1.3.15.apk",
+  "sha256": "f6db8908a03f2d5a688966a936d17d1d3cac3b84445ab30d09db994183e7bd3d",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.14/InstaSpace-1.3.14.apk",
-      "sha256": "3dd8cb97cfd4d92ffb26cb084a665f176435c1aaeeb7d06653b60f0a6f401753"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.15/InstaSpace-1.3.15.apk",
+      "sha256": "f6db8908a03f2d5a688966a936d17d1d3cac3b84445ab30d09db994183e7bd3d"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.14/InstaSpace-1.3.14-32bit.apk",
-      "sha256": "38abaaf2cdecb5ab293f28e1c28d75ac47a4f1a0208ec5d8e5c9585e4cb6fd81"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.15/InstaSpace-1.3.15-32bit.apk",
+      "sha256": "797f520d3bfbc0fdefe949549f2e92475b681576b967f18fda5175649e23f81f"
     }
   },
-  "notes": "InstaSpace 1.3.14 for Android\n\n• X: removing bookmarks no longer stops after 1–3. A click that didn't register used to count as \"X is rate-limiting\" and halted the run; now InstaSpace scrolls the post into view, clicks again if needed, and retries on the post's own page. Only a real refusal from X pauses removal.\n• Instagram: after a few hundred unsaves in a day Instagram limits for hours. InstaSpace now notices that and pauses for 3 hours with a clear message, instead of three 10-minute waits that couldn't help. A blank post page is loaded again before it counts as a limit, and the unsave log now records why each limit happened."
+  "notes": "InstaSpace 1.3.15 for Android\n\n• New: X links download without signing in. Paste, drop or share a link to a public post and InstaSpace saves its photos at full size and its videos at the best quality X offers, no X account needed.\n• Posts X only shows to signed-in accounts (protected, age-restricted or sensitive) now say so clearly instead of failing quietly. Signed in, links work as before, and Bookmarks still need sign-in."
 }
