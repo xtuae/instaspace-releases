@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-13T03:30:04+00:00",
-  "total_app_downloads": 187,
+  "generated": "2026-12-15T03:35:45+00:00",
+  "total_app_downloads": 188,
   "platforms": {
-    "Mac": 55,
+    "Mac": 56,
     "Android": 46,
     "Android (32-bit)": 35,
     "Windows": 33,
@@ -168,7 +168,7 @@
     {
       "platform": "Mac",
       "version": "1.4.6",
-      "downloads": 3
+      "downloads": 4
     },
     {
       "platform": "Windows",
