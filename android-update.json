@@ -1,17 +1,17 @@
 {
-  "version": "1.3.15",
-  "versionCode": 145,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.15/InstaSpace-1.3.15.apk",
-  "sha256": "f6db8908a03f2d5a688966a936d17d1d3cac3b84445ab30d09db994183e7bd3d",
+  "version": "1.3.16",
+  "versionCode": 146,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.16/InstaSpace-1.3.16.apk",
+  "sha256": "ab246604f0ac929533e5cd96edef169e7d47ae7978b89f6147cc1bdc71199068",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.15/InstaSpace-1.3.15.apk",
-      "sha256": "f6db8908a03f2d5a688966a936d17d1d3cac3b84445ab30d09db994183e7bd3d"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.16/InstaSpace-1.3.16.apk",
+      "sha256": "ab246604f0ac929533e5cd96edef169e7d47ae7978b89f6147cc1bdc71199068"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.15/InstaSpace-1.3.15-32bit.apk",
-      "sha256": "797f520d3bfbc0fdefe949549f2e92475b681576b967f18fda5175649e23f81f"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.16/InstaSpace-1.3.16-32bit.apk",
+      "sha256": "57f7d4273e1ecee2a2cb26fde5dbeffe8fda6096269e651a087e3833359d14d3"
     }
   },
-  "notes": "InstaSpace 1.3.15 for Android\n\n• New: X links download without signing in. Paste, drop or share a link to a public post and InstaSpace saves its photos at full size and its videos at the best quality X offers, no X account needed.\n• Posts X only shows to signed-in accounts (protected, age-restricted or sensitive) now say so clearly instead of failing quietly. Signed in, links work as before, and Bookmarks still need sign-in."
+  "notes": "InstaSpace 1.3.16 for Android\n\n• X works again. X rebuilt its website in mid-December, which broke Bookmarks, links and bookmark removal. InstaSpace now reads X's new pages: Bookmarks (now under History on X) and post links download again, photos at full size and videos at the best quality.\n• Remove from Bookmarks after download works again, with X's own confirmation for every removal.\n• Instagram links copied with \"Copy link\" (instagram.com/share/…) now download: InstaSpace follows them to the reel or post."
 }
