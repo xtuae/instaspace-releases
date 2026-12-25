@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-18T03:30:06+00:00",
-  "total_app_downloads": 202,
+  "generated": "2026-12-25T03:30:06+00:00",
+  "total_app_downloads": 207,
   "platforms": {
-    "Mac": 60,
+    "Mac": 65,
     "Android": 51,
     "Android (32-bit)": 37,
     "Windows": 36,
-    "Feature guide": 30,
+    "Feature guide": 33,
     "iPhone": 18
   },
   "update_checks": {
-    "Mac": 67,
+    "Mac": 74,
     "Android": 3,
     "Windows": 29
   },
@@ -179,6 +179,16 @@
       "platform": "Mac",
       "version": "1.4.7",
       "downloads": 4
+    },
+    {
+      "platform": "Mac",
+      "version": "1.4.8",
+      "downloads": 3
+    },
+    {
+      "platform": "Mac",
+      "version": "1.5.0",
+      "downloads": 2
     },
     {
       "platform": "Windows",
