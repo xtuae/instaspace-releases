@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T03:30:06+00:00",
+  "generated": "2026-12-30T03:30:04+00:00",
   "total_app_downloads": 208,
   "platforms": {
     "Mac": 65,
@@ -10,7 +10,7 @@
     "iPhone": 19
   },
   "update_checks": {
-    "Mac": 75,
+    "Mac": 76,
     "Android": 3,
     "Windows": 29
   },
