@@ -1,17 +1,17 @@
 {
-  "version": "1.3.16",
-  "versionCode": 146,
-  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.16/InstaSpace-1.3.16.apk",
-  "sha256": "ab246604f0ac929533e5cd96edef169e7d47ae7978b89f6147cc1bdc71199068",
+  "version": "1.3.17",
+  "versionCode": 147,
+  "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.17/InstaSpace-1.3.17.apk",
+  "sha256": "54f45be4749a4714bfb87a3b79d564005a002bdedd0b5294ed968851b0ec953f",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.16/InstaSpace-1.3.16.apk",
-      "sha256": "ab246604f0ac929533e5cd96edef169e7d47ae7978b89f6147cc1bdc71199068"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.17/InstaSpace-1.3.17.apk",
+      "sha256": "54f45be4749a4714bfb87a3b79d564005a002bdedd0b5294ed968851b0ec953f"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.16/InstaSpace-1.3.16-32bit.apk",
-      "sha256": "57f7d4273e1ecee2a2cb26fde5dbeffe8fda6096269e651a087e3833359d14d3"
+      "url": "https://github.com/xtuae/instaspace-releases/releases/download/android-v1.3.17/InstaSpace-1.3.17-32bit.apk",
+      "sha256": "cebfc92dd3f0187299d4c46bd1fb493c1fe40b62fa7ad2c771ed6522204c727d"
     }
   },
-  "notes": "InstaSpace 1.3.16 for Android\n\n• X works again. X rebuilt its website in mid-December, which broke Bookmarks, links and bookmark removal. InstaSpace now reads X's new pages: Bookmarks (now under History on X) and post links download again, photos at full size and videos at the best quality.\n• Remove from Bookmarks after download works again, with X's own confirmation for every removal.\n• Instagram links copied with \"Copy link\" (instagram.com/share/…) now download: InstaSpace follows them to the reel or post."
+  "notes": "InstaSpace 1.3.17 for Android\n\n• New: Video to Audio. Turn downloaded reels and videos into MP3 or M4A, many at once.\n• New: MP3 Meta Editor and Video Meta Editor. Load as many files as you like, remove their hidden information or set title, artist, cover and more, for all of them or one by one.\n• Save as copies: keep the originals and choose the folder name and where the copies go.\n• Each site can save to its own folder (Settings).\n• Failed downloads are now tried up to 10 times before they show as failed. Before, photos and videos got 3 quick tries, and YouTube, TikTok and other video downloads got one.\n• Links that don't open the first time are tried again too: Instagram posts, reels and share links, X, Threads, Reddit and Pinterest."
 }
